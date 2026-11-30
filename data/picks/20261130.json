@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-30",
+  "t_score": 1,
+  "items": [
+    {
+      "code": "2413",
+      "name": "環科",
+      "tier": "S",
+      "rr": 3.1,
+      "score": 70,
+      "tech_score": 28.0,
+      "stock_quality": 76.7,
+      "composite_score": 85.02,
+      "missing_pts": 0,
+      "pattern_short": "【標準圖】回踩買盤確認",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261130_2413.html"
+    },
+    {
+      "code": "3260",
+      "name": "威剛",
+      "tier": "A",
+      "rr": 17.9,
+      "score": 61,
+      "tech_score": 25.0,
+      "stock_quality": 66.7,
+      "composite_score": 75.02,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】回踩買盤確認",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261130_3260.html"
+    },
+    {
+      "code": "2357",
+      "name": "華碩",
+      "tier": "A",
+      "rr": 4.5,
+      "score": 56,
+      "tech_score": 24.0,
+      "stock_quality": 61.1,
+      "composite_score": 70.55,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】回踩買盤確認",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261130_2357.html"
+    }
+  ]
+}
