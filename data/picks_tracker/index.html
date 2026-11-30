@@ -1,34 +1,224 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>股票分析成效追蹤</title>
-<style>body{font:15px/1.6 system-ui,sans-serif;background:#f5f7fa;color:#192c42;margin:0}main{max-width:1100px;margin:auto;padding:18px}h1{font-size:24px;margin:0 0 8px}h2{font-size:18px}p{margin:8px 0}section{background:#fff;border:1px solid #dce3eb;border-radius:10px;padding:14px;margin:12px 0}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.metric{padding:12px;border:1px solid #dce3eb;border-radius:8px}.metric strong{display:block;font-size:24px}label{display:inline-block;margin:4px 10px 4px 0}select,input,button{font:inherit;padding:5px;max-width:100%}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}th,td{text-align:left;padding:8px;border-bottom:1px solid #e1e6ec}th{background:#edf2f7}a{color:#1663a0}small,.muted{color:#526578}.error{color:#a63333}.note{font-size:13px}</style></head>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 system-ui,sans-serif;background:#f5f6f8;color:#202b38;margin:0}
+main{max-width:1120px;margin:auto;padding:24px}h1{font-size:24px;margin:0 0 6px}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0}
+section{background:#fff;border:1px solid #dde2e8;border-radius:10px;padding:16px;margin:14px 0;min-width:0}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end}
+.filters label{display:flex;flex-direction:column;gap:4px;color:#586576;font-size:13px;min-width:0}
+.filters button{align-self:end;background:#246c74;color:#fff;border-color:#246c74;cursor:pointer}
+select,input,button{font:inherit;padding:8px;border:1px solid #d4dbe2;border-radius:6px;max-width:100%;min-width:0;color:#202b38;background:#fff}
+select:disabled{opacity:.65;background:#f5f6f8}details{margin:12px 0}summary{cursor:pointer;font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}.metric{padding:12px;border:1px solid #dde2e8;border-radius:8px;min-width:0}
+.metric span{display:block;color:#586576;font-size:13px}.metric strong{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px;border-bottom:1px solid #e6e9ed}th{background:#f3f5f7;color:#586576}
+a{color:#246c74}small,.muted,.note{color:#586576}.note{font-size:13px}.error{color:#a63333}#status[data-state="error"]{color:#a63333}#status[data-state="ready"]{color:#246c74}
+.empty{color:#586576;padding:12px;background:#f5f6f8;border-radius:6px;grid-column:1/-1}.status-row td{white-space:normal;color:#586576}
+@media(max-width:480px){main{padding:12px}section{padding:12px}h1{font-size:21px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:22px}th,td{padding:6px}}
+
+/* Presentation only: preserve all existing record and metric denominators. */
+body{background:#f4f6f8;color:#172433}
+main{max-width:1280px}
+h1{font-size:clamp(22px,3vw,30px);letter-spacing:-.025em}
+section{padding:20px;border-radius:12px}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}
+.metric{background:#f8fafb;border-color:#e2e7ec;padding:14px}
+.metric strong{font-size:26px;line-height:1.3;overflow-wrap:anywhere}
+.metric span{line-height:1.4;margin-bottom:6px}
+.metric[data-primary="true"]{background:#fff;border-top:3px solid #246c74}
+.scroll{border:1px solid #e2e7ec;border-radius:8px}
+th,td{padding:10px 12px}
+tbody tr:nth-child(even){background:#f8fafb}
+:focus-visible{outline:2px solid #246c74;outline-offset:2px}
+@media(max-width:480px){main{padding:10px}section{padding:12px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:10px}.metric strong{font-size:21px}th,td{padding:8px}}
+.trend-row{display:grid;grid-template-columns:48px 1fr 76px;gap:8px;align-items:center;font-size:12px;margin:5px 0}.trend-track{position:relative;height:12px;background:#eef1f4;border-radius:3px}.trend-track:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid #64748b}.trend-bar{position:absolute;height:100%;background:#246c74;border-radius:2px}.trend-bar.negative{background:#a45b35}.trend-value{text-align:right;font-variant-numeric:tabular-nums}.trend-panel{margin:12px 0}.trend-panel h3{font-size:14px;margin:8px 0}</style></head>
 <body><main><h1>股票分析成效追蹤</h1><p class="muted">以原始查詢劇本觀察10個交易日，價格表現追蹤60個交易日。觸價不代表成交，不含成本或股息。</p>
-<section><label>訊號月份 <input id="month" type="month"></label><button id="load">讀取</button><label>來源 <select id="source"><option value="">全部</option><option value="manual">手動</option><option value="auto">盤後精選</option></select></label><label>週期 <select id="tf"><option value="">全部</option><option value="1d">日K</option><option value="60m">60K</option></select></label><label>精選級別 <select id="tier"><option value="">全部</option><option>S</option><option>A</option><option>60M</option></select></label><label>型態階梯 <select id="pattern"><option value="">全部</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label><label>大盤 <select id="regime"><option value="">全部</option><option value="bear">空頭</option><option value="range">震盪</option><option value="bull">多頭</option></select></label><p id="status" role="status"></p><div class="metrics" id="metrics"></div><p class="note">目標先於停損比率＝已確認目標 ÷（已確認目標＋已確認停損）。另列資料不確定、未入區、到期等案例，不混入分母。</p></section>
-<section><h2>後續價格表現</h2><div class="scroll"><table><thead><tr><th>交易日</th><th>有效樣本</th><th>平均價格變化</th><th>相對指數樣本</th><th>平均超額（百分點）</th></tr></thead><tbody id="horizons"></tbody></table></div></section>
-<section><h2>精選紀錄</h2><div class="scroll"><table><thead><tr><th>日期</th><th>股票</th><th>順位</th><th>級別／階梯</th><th>大盤</th><th>技術／EARN／排名</th><th>賺賠比</th><th>買區／停損／目標</th><th>進度</th><th>劇本結果</th><th>入區日</th><th>結果日</th><th>D+10價格</th><th>資料品質</th></tr></thead><tbody id="records"></tbody></table></div></section>
-<p class="note">日K同日觸價順序不明時不判定輸贏。官方參考價未驗證、變更或缺少行情可能涉及停牌、除權息、分割或資料缺漏。未完成的資料不得視為失敗或零報酬。60分K精選在V1亦以日K追蹤，非60分K成交模擬。每月僅統計該月訊號；舊訊號未驗證起始行情不列入成敗。日K與60K同一股票可為兩筆劇本，請依週期分組。</p></main>
+<section aria-label="資料篩選與統計"><h2>資料篩選</h2><div class="filters"><label>訊號月份 <input id="month" type="month"></label><button id="load">讀取</button><label>資料集 <select id="dataset"><option value="actual">實際歷史報告</option><option value="legacy">Legacy 固定基準</option><option value="vision-v2">Vision V2 固定基準</option><option value="paired">雙演算法配對比較</option></select></label><label>基準來源 <select id="cohort"><option value="historical">歷史回補</option><option value="live">正式盤後凍結基準</option></select></label><label>版本 <select id="version"></select></label><label>來源 <select id="source"><option value="auto">盤後精選</option><option value="manual">手動查詢</option><option value="unknown">來源未確認</option></select></label><label>入選範圍 <select id="scope"><option value="selected_or_manual">入選週期／手動</option><option value="not_selected_timeframe">非入選週期</option><option value="selection_unknown">入選狀態未知</option></select></label><label>週期 <select id="tf"><option value="1d">日K</option><option value="60m">60K</option></select></label></div><details><summary>進階篩選</summary><div class="filters"><label>群組 <select id="group"><option value="">全部</option><option value="A">A｜盤後精選</option><option value="B">B｜手動有劇本</option><option value="C">C｜手動無劇本</option><option value="unknown">未分類</option></select></label><label>精選級別 <select id="tier"><option value="">全部</option><option>S</option><option>A</option><option>60M</option></select></label><label>型態階梯 <select id="pattern"><option value="">全部</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label><label>大盤 <select id="regime"><option value="">全部</option><option value="bear">空頭</option><option value="range">震盪</option><option value="bull">多頭</option></select></label></div></details><p id="status" role="status" aria-live="polite"></p><p id="activeFilters" class="note"></p><p id="filterSummary" class="note" aria-live="polite"></p><div class="metrics" id="metrics"></div><p class="note">目標先於停損比率＝已確認目標 ÷（已確認目標＋已確認停損）。另列資料不確定、未入區、到期等案例，不混入分母。</p></section>
+<section><h2 id="horizonTitle">後續價格表現</h2><p class="note" id="horizonNote"></p><div id="horizonChart" aria-label="平均價格變化及超額表現圖"></div><div class="scroll"><table><thead><tr><th>交易日</th><th>價格樣本／母數</th><th>平均價格變化</th><th>相對樣本／母數</th><th>平均超額（百分點）</th></tr></thead><tbody id="horizons"></tbody></table></div></section>
+<section id="normalRecords"><h2>分析紀錄</h2><div class="scroll"><table><thead><tr><th>日期</th><th>股票</th><th>週期</th><th>順位</th><th>級別／階梯</th><th>大盤</th><th>技術／EARN／排名</th><th>賺賠比</th><th>買區／停損／目標</th><th>進度</th><th>劇本結果</th><th>入區日</th><th>結果日</th><th>D+10價格</th><th>資料品質</th></tr></thead><tbody id="records"></tbody></table></div></section>
+<section id="pairedRecords" hidden><h2>相同訊號配對比較</h2><p class="note">僅比較同一原始訊號、週期、行情指紋及觀察截止日的已發布配對；群組以原始來源及兩套演算法各自劇本呈現，無劇本不算失敗。</p><div class="scroll"><table><thead><tr><th>訊號日期</th><th>股票</th><th>週期</th><th>Legacy 群組／結果</th><th>Vision V2 群組／結果</th><th>Legacy 第一／第二目標</th><th>Vision 第一／第二目標</th><th>觀察截止</th><th>配對狀態</th></tr></thead><tbody id="pairs"></tbody></table></div></section><p class="note">日K同日觸價順序不明時不判定輸贏。官方參考價未驗證、變更或缺少行情可能涉及停牌、除權息、分割或資料缺漏。未完成的資料不得視為失敗或零報酬。60分K精選在V1亦以日K追蹤，非60分K成交模擬。固定基準依歷史回補與正式盤後凍結資料分開統計；盤後與手動查詢各自統計，入選範圍未知不併入已入選；每月僅統計該月訊號；舊訊號未驗證起始行情不列入成敗。日K與60K同一股票可為兩筆劇本，請依週期分組。</p></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const labels={waiting:"等待買區",entered:"已觸及買區",target:"觸及目標",stop:"觸及停損",ambiguous_entry:"入區與目標／停損順序不明",ambiguous_exit:"目標與停損順序不明",invalid_before_entry:"入區前失效",missed_before_entry:"未入區即達目標",expired_waiting:"到期未入區",expired_entered:"到期未完成",data_uncertain:"行情／價格基準不確定",no_plan:"無交易劇本（觀察組）",invalid_plan:"原始劇本不完整",unverified_start:"精選價格未驗證"};
+const labels={waiting:"等待買區",entered:"已觸及買區",target:"觸及目標",stop:"觸及停損",ambiguous_entry:"入區與目標／停損順序不明",ambiguous_exit:"目標與停損順序不明",invalid_before_entry:"入區前失效",missed_before_entry:"未入區即達目標",expired_waiting:"到期未入區",expired_entered:"到期未完成",data_uncertain:"行情／價格基準不確定",no_plan:"無交易劇本（觀察組）",invalid_plan:"原始劇本不完整",unverified_start:"精選價格未驗證",unavailable:"歷史資料不足",not_applicable:"不適用"};
 const reasons={missing_quote:"缺少行情",reference_unverified:"參考價未知",reference_changed:"參考價變更"};
-let data=[],requestId=0;
+let data=[],pairs=[],requestId=0,loadState="loading";
 const fmt=(v,n=1)=>Number.isFinite(v)?v.toFixed(n):"—";
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const reg=t=>t<=3?"bear":t<=6?"range":"bull";
+const sourceOf=r=>["auto","manual"].includes(r.source)?r.source:"unknown";
+const scopeOf=r=>["selected_or_manual","not_selected_timeframe"].includes(r.selection_scope)?r.selection_scope:"selection_unknown";
+const pairSourceOf=p=>sourceOf(p.a)===sourceOf(p.b)?sourceOf(p.a):"unknown";
+const pairScopeOf=p=>scopeOf(p.a)===scopeOf(p.b)?scopeOf(p.a):"selection_unknown";
+// Diagnostic only: preserve the existing plan/record denominator.
+function signalCoverage(rows,actual=false){
+ const keys=new Set();let unknown=0;
+ for(const r of rows){
+  const id=actual?r.signal_hash:r.signal_id;
+  if(typeof id!=="string"||!id.trim()){unknown++;continue;}
+  keys.add(JSON.stringify([sourceOf(r),id]));
+ }
+ return {records:rows.length,knownSignals:keys.size,unknown};
+}
+function horizonSummary(observations,priceField,relativeField){
+ const prices=observations.map(o=>o?.[priceField]).filter(Number.isFinite);
+ const rel=observations.map(o=>o?.[relativeField]).filter(Number.isFinite);
+ return [prices.length+"/"+observations.length,prices.length?fmt(avg(prices))+"%":"—",rel.length+"/"+observations.length,fmt(avg(rel))];
+}
+function sharedHorizon(a,b){
+ if(!a||!b||typeof a.date!=="string"||a.date!==b.date)return null;
+ // Compare the signal return, not the plan-specific entry return.
+ const out={};
+ for(const k of ["signal_stock_pct","signal_relative_pp"]){
+  if(Number.isFinite(a[k])&&a[k]===b[k])out[k]=a[k];
+ }
+ return out;
+}
+function renderHorizonChart(){
+ const root=$("horizonChart");root.replaceChildren();
+ if(loadState!=="ready")return;
+ const rows=Array.from($("horizons").rows).filter(r=>r.cells.length===5);
+ for(const [index,coverage,title,unit] of [[2,1,"平均價格變化","%"],[4,3,"平均超額","百分點"]]){
+  const values=rows.map(r=>({label:r.cells[0].textContent,value:parseFloat(r.cells[index].textContent),coverage:r.cells[coverage].textContent}));
+  const max=Math.max(1,...values.filter(v=>Number.isFinite(v.value)).map(v=>Math.abs(v.value)));
+  const panel=document.createElement("div");panel.className="trend-panel";
+  const heading=document.createElement("h3");heading.textContent=title+"（"+unit+"）";panel.append(heading);
+  for(const v of values){
+   const row=document.createElement("div");row.className="trend-row";
+   const label=document.createElement("span");label.textContent=v.label;
+   const track=document.createElement("div");track.className="trend-track";
+   const val=document.createElement("span");val.className="trend-value";
+   val.textContent=Number.isFinite(v.value)?v.value.toFixed(1)+" ("+v.coverage+")":"— ("+v.coverage+")";
+   if(Number.isFinite(v.value)){const bar=document.createElement("span");bar.className="trend-bar"+(v.value<0?" negative":"");const w=50*Math.abs(v.value)/max;bar.style.width=w+"%";bar.style.left=(v.value<0?50-w:50)+"%";track.append(bar);}
+   row.append(label,track,val);panel.append(row);
+  }root.append(panel);
+ }
+}
 function cell(tr,value){const td=document.createElement("td");td.textContent=value??"—";tr.append(td);return td;}
-function metric(label,value){const div=document.createElement("div");div.className="metric";const a=document.createElement("span"),b=document.createElement("strong");a.textContent=label;b.textContent=value;div.append(a,b);$("metrics").append(div);}
+function metric(label,value){const div=document.createElement("div");div.className="metric";if(["週期／劇本紀錄","目標先於停損","可比較配對","Legacy 目標先於停損","Vision V2 目標先於停損"].includes(label))div.dataset.primary="true";const a=document.createElement("span"),b=document.createElement("strong");a.textContent=label;b.textContent=value;div.append(a,b);$("metrics").append(div);}
+function filterSummary(total,matched){
+ $("filterSummary").textContent=total===0?"此月份已發布資料為零":matched===0?"此月份有 "+total+" 筆資料，但目前篩選條件無符合紀錄":"目前篩選 "+matched+" 筆／月份資料 "+total+" 筆（含其他版本、來源及週期）";
+}
+function emptyRecords(id,span){const tr=document.createElement("tr");tr.className="status-row";cell(tr,"目前篩選條件無符合紀錄").colSpan=span;$(id).append(tr);}
 function render(){
- const rs=data.filter(r=>(!$("source").value||r.source===$("source").value)&&(!$("tf").value||r.timeframe===$("tf").value)&&(!$("tier").value||r.tier===$("tier").value)&&(!$("pattern").value||String(r.pat_tier)===$("pattern").value)&&(!$("regime").value||reg(r.t_score)===$("regime").value));
+ $("horizonChart").replaceChildren();
+ const paired=$("dataset").value==="paired";$("normalRecords").hidden=paired;$("pairedRecords").hidden=!paired;
+ $("scope").disabled=$("dataset").value==="actual";
+ $("activeFilters").textContent=["dataset","cohort","version","source","scope","tf","group","tier","pattern","regime"]
+  .filter(id=>!$(id).disabled&&$(id).value!==""&&$(id).selectedOptions.length)
+  .map(id=>$(id).selectedOptions[0].textContent).join(" · ");
+ $("horizonTitle").textContent=paired?"共同訊號價格路徑":"後續價格表現";
+ $("horizonNote").textContent=paired?"同日、相同訊號基準的價格變化只計一次；不是演算法交易報酬。母數為目前可比較配對。":"母數為目前篩選的週期／劇本紀錄；唯一來源訊號僅供診斷，並非獨立交易樣本。未成熟或缺資料不計入平均，不視為零。";
+ if(loadState!=="ready"){
+  $("filterSummary").textContent="";
+  $("metrics").replaceChildren();$("horizons").replaceChildren();$("records").replaceChildren();$("pairs").replaceChildren();
+  const msg=loadState==="loading"?"資料讀取中，尚未統計":loadState==="error"?"讀取失敗，無法統計":"尚無已發布資料，無法統計";
+  const empty=document.createElement("p");empty.className="empty";empty.textContent=msg;$("metrics").append(empty);
+  for(const [id,span] of [["horizons",5],["records",15],["pairs",9]]){
+   const tr=document.createElement("tr");tr.className="status-row";cell(tr,msg).colSpan=span;$(id).append(tr);
+  }return;
+ }
+ if(paired){renderPairs();renderHorizonChart();return;}
+ const rs=data.filter(r=>cohortMatches(r)&&(!$("version").value||r.version===$("version").value)&&(!$("group").value||r.group===$("group").value)&&sourceOf(r)===$("source").value&&($("dataset").value==="actual"||scopeOf(r)===$("scope").value)&&(!$("tf").value||r.timeframe===$("tf").value)&&(!$("tier").value||r.tier===$("tier").value)&&(!$("pattern").value||String(r.pat_tier)===$("pattern").value)&&(!$("regime").value||Number.isFinite(r.t_score)&&reg(r.t_score)===$("regime").value));
+ filterSummary(data.length,rs.length);
  const count=s=>rs.filter(r=>r.result?.status===s).length, targets=count("target"),stops=count("stop");
  $("metrics").replaceChildren();$("horizons").replaceChildren();$("records").replaceChildren();
- metric("訊號筆數",rs.length);metric("無劇本觀察組",count("no_plan"));metric("已確認觸及買區",rs.filter(r=>r.result?.entry_date).length);metric("觸及目標",targets);metric("觸及停損",stops);metric("目標先於停損",targets+stops?fmt(100*targets/(targets+stops))+"%":"—");
+ if(!rs.length)emptyRecords("records",15);
+ const coverage=signalCoverage(rs,$("dataset").value==="actual");
+ metric("週期／劇本紀錄",rs.length);metric("已知唯一來源訊號",coverage.knownSignals);metric("訊號身分未知紀錄",coverage.unknown);metric("歷史資料不足",count("unavailable"));metric("無劇本觀察組",count("no_plan"));metric("已確認觸及買區",rs.filter(r=>r.result?.entry_date).length);metric("觸及目標",targets);metric("觸及停損",stops);metric("目標先於停損",targets+stops?fmt(100*targets/(targets+stops))+"%":"—");
  metric("順序／資料不確定",["ambiguous_entry","ambiguous_exit","data_uncertain","invalid_plan","unverified_start"].reduce((s,k)=>s+count(k),0));
  metric("未入區結束",count("invalid_before_entry")+count("missed_before_entry")+count("expired_waiting"));metric("到期未完成",count("expired_entered"));metric("追蹤中",count("waiting")+count("entered"));
- for(const n of [1,3,5,10,20,60]){const obs=rs.map(r=>r.result?.horizons?.[n]);const prices=obs.map(o=>o?.stock_pct).filter(Number.isFinite),rel=obs.map(o=>o?.relative_pp).filter(Number.isFinite);const tr=document.createElement("tr");["D+"+n,prices.length,fmt(avg(prices))+(prices.length?"%":""),rel.length,fmt(avg(rel))].forEach(v=>cell(tr,v));$("horizons").append(tr);}
- for(const r of [...rs].sort((a,b)=>b.date.localeCompare(a.date)||a.rank-b.rank)){const tr=document.createElement("tr"),p=r.plan,q=r.result||{};cell(tr,r.date);const td=cell(tr,"");let url;try{url=new URL(r.report_url)}catch(e){}if(url?.protocol==="https:"){const a=document.createElement("a");a.href=url.href;a.textContent=r.code+" "+r.name;a.target="_blank";a.rel="noopener";td.append(a)}else td.textContent=r.code+" "+r.name;
- [r.rank,(r.tier||"—")+"/"+(r.pat_tier??"—"),r.t_score,fmt(r.tech_score)+"/"+fmt(r.earn_score)+"/"+fmt(r.composite_score),"1:"+fmt(p.rr),fmt(p.entry_lo,2)+"～"+fmt(p.entry_hi,2)+" / "+fmt(p.stop_loss,2)+" / "+fmt(p.target_1,2),(q.sessions??0)+"/60（有效"+(q.observed??0)+"）",labels[q.status]||"待追蹤",q.entry_date,q.outcome_date,fmt(q.horizons?.[10]?.stock_pct)+"%",(q.quality||[]).map(x=>x.date+" "+(reasons[x.reason]||x.reason)).join("；")||"—"].forEach(v=>cell(tr,v));$("records").append(tr);}
+ for(const n of [1,3,5,10,20,60]){const obs=rs.map(r=>r.result?.horizons?.[n]);const tr=document.createElement("tr");["D+"+n,...horizonSummary(obs,"stock_pct","relative_pp")].forEach(v=>cell(tr,v));$("horizons").append(tr);}
+ renderHorizonChart();
+ for(const r of [...rs].sort((a,b)=>b.date.localeCompare(a.date)||a.rank-b.rank)){const tr=document.createElement("tr"),p=r.plan||{},q=r.result||{};cell(tr,r.date);const td=cell(tr,"");let url;try{url=new URL(r.report_url)}catch(e){}if(url?.protocol==="https:"){const a=document.createElement("a");a.href=url.href;a.textContent=r.code+" "+r.name;a.target="_blank";a.rel="noopener";td.append(a)}else td.textContent=r.code+" "+r.name;
+ [r.timeframe==="1d"?"日K":r.timeframe==="60m"?"60K":"未知",r.rank,(r.tier||"—")+"/"+(r.pat_tier??"—"),r.t_score,fmt(r.tech_score)+"/"+fmt(r.earn_score)+"/"+fmt(r.composite_score),"1:"+fmt(p.rr),fmt(p.entry_lo,2)+"～"+fmt(p.entry_hi,2)+" / "+fmt(p.stop_loss,2)+" / "+fmt(p.target_1,2),(q.sessions??"—")+"/60（有效"+(q.observed??"—")+"）",labels[q.status]||"待追蹤",q.entry_date,q.outcome_date,Number.isFinite(q.horizons?.[10]?.stock_pct)?fmt(q.horizons[10].stock_pct)+"%":"—",r.reason||(q.quality||[]).map(x=>x.date+" "+(reasons[x.reason]||x.reason)).join("；")||"—"].forEach(v=>cell(tr,v));$("records").append(tr);}
 }
-async function load(){const id=++requestId,m=$("month").value;if(!/^\d{4}-\d{2}$/.test(m))return;data=[];render();$("status").textContent="讀取中…";try{const r=await fetch(m+".json",{cache:"no-store"});if(id!==requestId)return;if(r.status===404){$("status").textContent="此月份尚無追蹤紀錄";return;}if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(id!==requestId)return;if(j.schema!==2||j.month!==m||!Array.isArray(j.records))throw Error("資料格式錯誤");data=j.records;$("status").textContent="已讀取 "+m;render();}catch(e){if(id===requestId){$("status").textContent="讀取失敗："+e.message;data=[];render();}}}
+const pairKey=r=>JSON.stringify([r.signal_id,r.timeframe,r.source_row_hash,r.engine_fingerprint]);
+function publicationPair(p,m){
+ const a=p.legacy_record,b=p.vision_record;
+ if(!a||!b||a.query_date?.slice(0,7)!==m||b.query_date?.slice(0,7)!==m)return null;
+ const base=[p.signal_id,p.timeframe,p.source_row_hash];
+ if(pairKey(a)!==JSON.stringify([...base,p.legacy_engine_fingerprint])||pairKey(b)!==JSON.stringify([...base,p.vision_engine_fingerprint]))throw Error("發布紀錄身分不符");
+ const comparable=cohortOf(a)===cohortOf(b)&&cohortOf(a)!=="unknown"&&p.comparable===true&&a.status==="ok"&&b.status==="ok"&&!!p.input_hash&&a.input_hash===p.input_hash&&b.input_hash===p.input_hash&&a.evaluated_through===p.evaluated_through&&b.evaluated_through===p.evaluated_through&&b.legacy_engine_fingerprint===a.engine_fingerprint&&a.source===b.source&&a.selection_scope===b.selection_scope;
+ return {a:normalize(a),b:normalize(b),version:p.legacy_engine_fingerprint+" / "+p.vision_engine_fingerprint,comparable};
+}
+function cohortOf(r){return r.input_cohort==="live_verified_close_v1"?"live":r.input_cohort?"unknown":"historical";}
+function cohortMatches(r){return $("dataset").value==="actual"||cohortOf(r)===$("cohort").value;}
+function refreshVersions(){versions($("dataset").value==="paired"?pairs.filter(p=>cohortMatches(p.a)&&cohortMatches(p.b)).map(p=>p.version):data.filter(cohortMatches).map(r=>r.version));}
+function normalize(r,actual=false){
+ if(actual)return {...r,version:r.analysis_version||"未記錄版本",group:r.group||"unknown"};
+ let result={status:"unavailable"};
+ if(r.status==="ok"){result=JSON.parse(r.result_json);if(!result||typeof result!=="object")throw Error("回補結果格式錯誤");}
+ return {...r,date:r.query_date,version:r.engine_fingerprint,source:r.source||(r.signal_id.endsWith(":auto")?"auto":"manual"),group:r.group||"unknown",t_score:r.original_t_score==null||r.original_t_score===""?null:Number(r.original_t_score),earn_score:r.original_earn_score==null||r.original_earn_score===""?null:Number(r.original_earn_score),plan:r,result};
+}
+function versions(values){
+ const select=$("version");select.replaceChildren();for(const value of [...new Set(values)].sort()){
+ const option=document.createElement("option");option.value=value;option.textContent=value.length>32?value.split(" / ").map(v=>v.slice(0,12)).join(" / "):value;option.title=value;select.append(option);
+ }if(!select.options.length){const o=document.createElement("option");o.value="";o.textContent="無資料";select.append(o);}
+}
+async function getJson(path,optional=false){
+ const r=await fetch(path,{cache:"no-store"});if(r.status===404&&optional)return null;if(!r.ok)throw Error("HTTP "+r.status+" "+path);return r.json();
+}
+async function monthRows(mode,m){
+ const j=await getJson((mode==="actual"?"":"backtest/"+mode+"/")+m+".json",true);
+ if(!j)return null;if(j.schema!==(mode==="actual"?2:1)||j.month!==m||!Array.isArray(j.records))throw Error("資料格式錯誤");
+ const seen=new Set();
+ for(const r of j.records){
+  const key=mode==="actual"?r.id:pairKey(r);
+  if(typeof key!=="string"||!key||(mode==="actual"?r.date:r.query_date)?.slice(0,7)!==m)throw Error("月檔紀錄身分錯誤");
+  if(mode!=="actual"&&[r.signal_id,r.timeframe,r.source_row_hash,r.engine_fingerprint].some(v=>typeof v!=="string"||!v))throw Error("回補紀錄身分錯誤");
+  if(seen.has(key))throw Error("月檔紀錄身分重複");seen.add(key);
+ }
+ return j.records.map(r=>normalize(r,mode==="actual"));
+}
+function renderPairs(){
+ const rs=pairs.filter(p=>cohortMatches(p.a)&&cohortMatches(p.b)&&p.version===$("version").value&&pairSourceOf(p)===$("source").value&&pairScopeOf(p)===$("scope").value&&(!$("tf").value||p.a.timeframe===$("tf").value)&&(!$("group").value||p.a.group===$("group").value||p.b.group===$("group").value)&&(!$("regime").value||Number.isFinite(p.a.t_score)&&reg(p.a.t_score)===$("regime").value));
+ filterSummary(pairs.length,rs.length);
+ const comparable=rs.filter(p=>p.comparable);
+ $("metrics").replaceChildren();$("horizons").replaceChildren();$("pairs").replaceChildren();
+ if(!rs.length)emptyRecords("pairs",9);
+ const coverage=signalCoverage(rs.map(p=>p.a));
+ metric("發布配對",rs.length);metric("已知唯一來源訊號",coverage.knownSignals);metric("訊號身分未知配對",coverage.unknown);metric("可比較配對",comparable.length);metric("資料不足／不同基準",rs.length-comparable.length);
+ for(const [name,key] of [["Legacy","a"],["Vision V2","b"]]){
+ const target=comparable.filter(p=>p[key].result.status==="target").length,stop=comparable.filter(p=>p[key].result.status==="stop").length;
+ metric(name+" 目標／停損",target+" / "+stop);metric(name+" 目標先於停損",target+stop?fmt(100*target/(target+stop))+"%":"—");metric(name+" 無劇本",comparable.filter(p=>p[key].result.status==="no_plan").length);
+ }
+ for(const p of rs){const tr=document.createElement("tr"),a=p.a,b=p.b;
+ [a.date,a.code+" "+(a.name||""),a.timeframe,a.group+"／"+(labels[a.result.status]||a.result.status),b.group+"／"+(labels[b.result.status]||b.result.status),fmt(a.target_1,2)+" / "+fmt(a.target_2,2),fmt(b.target_1,2)+" / "+fmt(b.target_2,2),a.evaluated_through,p.comparable?"可比較":"不可比較"].forEach(v=>cell(tr,v));$("pairs").append(tr);}
+ for(const n of [1,3,5,10,20,60]){const obs=comparable.map(p=>sharedHorizon(p.a.result.horizons?.[n],p.b.result.horizons?.[n]));const tr=document.createElement("tr");["D+"+n,...horizonSummary(obs,"signal_stock_pct","signal_relative_pp")].forEach(v=>cell(tr,v));$("horizons").append(tr);}
+}
+async function load(){
+ const id=++requestId,m=$("month").value,mode=$("dataset").value;
+ data=[];pairs=[];versions([]);loadState="loading";$("status").dataset.state=loadState;render();$("status").textContent="讀取中…";
+ if(!/^\d{4}-\d{2}$/.test(m)){loadState="missing";$("status").dataset.state=loadState;$("status").textContent="請選擇有效月份";render();return;}
+ $("cohort").disabled=mode==="actual";$("tier").disabled=mode!=="actual";$("pattern").disabled=mode!=="actual";if(mode!=="actual"){$("tier").value="";$("pattern").value="";}
+ render();
+ try{
+ if(mode==="paired"){
+ const catalog=await getJson("backtest/publications/"+m+".json",true),found=new Map();
+ if(catalog){if(catalog.schema!==1||catalog.month!==m||!Array.isArray(catalog.publications)||new Set(catalog.publications).size!==catalog.publications.length)throw Error("發布索引錯誤");
+ for(const pub of catalog.publications){if(!/^[a-f0-9]{64}$/.test(pub))throw Error("發布識別錯誤");const doc=await getJson("backtest/publications/"+pub+".json");if(doc.schema!==1||!Array.isArray(doc.pairs))throw Error("發布格式錯誤");
+ const inPublication=new Set();
+ for(const p of doc.pairs){const pair=publicationPair(p,m);if(!pair)continue;
+ const key=JSON.stringify([p.signal_id,p.timeframe,p.source_row_hash,pair.version]);
+ if(inPublication.has(key))throw Error("單次發布配對重複");inPublication.add(key);
+ const old=found.get(key);
+ const signature=JSON.stringify([p.legacy_record_hash||p.legacy_record,p.vision_record_hash||p.vision_record]);
+ pair.identitySignature=signature;
+ pair.cohortSignature=JSON.stringify([pair.a.input_cohort||"",pair.b.input_cohort||""]);
+ if(old&&old.cohortSignature!==pair.cohortSignature)throw Error("相同版本配對的基準衝突");
+ if(old&&pair.comparable===old.comparable&&pair.a.evaluated_through===old.a.evaluated_through&&signature!==old.identitySignature)throw Error("相同版本及截止日的配對內容衝突");
+ if(!old||(pair.comparable&&!old.comparable)||(pair.comparable===old.comparable&&pair.a.evaluated_through>old.a.evaluated_through))found.set(key,pair);}}
+
+ }
+ if(id!==requestId)return;pairs=[...found.values()];refreshVersions();loadState=catalog?"ready":"missing";
+ $("status").textContent=catalog?"已讀取 "+m+"，配對 "+pairs.length+" 筆（選定版本後統計）":"此月份尚無已發布配對資料";
+ }else{
+ const rows=await monthRows(mode,m);if(id!==requestId)return;data=rows||[];refreshVersions();loadState=rows===null?"missing":"ready";
+ $("status").textContent=rows===null?"此月份尚無已發布追蹤資料":rows.length?"已讀取 "+m+"，請選擇版本":"已讀取 "+m+"，此月份追蹤紀錄為零";
+ }$("status").dataset.state=loadState;render();
+ }catch(e){if(id===requestId){loadState="error";$("status").dataset.state=loadState;$("status").textContent="讀取失敗："+e.message;data=[];pairs=[];versions([]);render();}}
+}
 const now=new Date();$("month").value=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit"}).format(now);
-$("load").addEventListener("click",load);$("month").addEventListener("change",load);["tier","pattern","regime","source","tf"].forEach(id=>$(id).addEventListener("change",render));load();
+$("load").addEventListener("click",load);$("month").addEventListener("change",load);$("dataset").addEventListener("change",load);$("cohort").addEventListener("change",()=>{refreshVersions();render();});["version","group","tier","pattern","regime","source","scope","tf"].forEach(id=>$(id).addEventListener("change",render));load();
 </script></body></html>
