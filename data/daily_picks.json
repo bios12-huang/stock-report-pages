@@ -1,5 +1,76 @@
 {
-  "date": "2026-12-01",
-  "t_score": 3,
-  "items": []
+  "date": "2026-12-02",
+  "t_score": 4,
+  "items": [
+    {
+      "code": "8415",
+      "name": "大國鋼",
+      "tier": "S",
+      "rr": 3.7,
+      "score": 77,
+      "tech_score": 23.0,
+      "stock_quality": 81.1,
+      "composite_score": 78.44,
+      "missing_pts": 0,
+      "pattern_short": "【標準圖】等待回踩",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261202_8415.html"
+    },
+    {
+      "code": "3711",
+      "name": "日月光投控",
+      "tier": "S",
+      "rr": 8.2,
+      "score": 66,
+      "tech_score": 24.0,
+      "stock_quality": 68.9,
+      "composite_score": 75.56,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】等待回踩",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261202_3711.html"
+    },
+    {
+      "code": "5536",
+      "name": "聖暉",
+      "tier": "S",
+      "rr": 20.8,
+      "score": 69,
+      "tech_score": 23.0,
+      "stock_quality": 72.2,
+      "composite_score": 74.88,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】等待回踩",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261202_5536.html"
+    },
+    {
+      "code": "3264",
+      "name": "欣銓",
+      "tier": "S",
+      "rr": 19.1,
+      "score": 66,
+      "tech_score": 23.0,
+      "stock_quality": 68.9,
+      "composite_score": 73.56,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】等待回踩",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261202_3264.html"
+    },
+    {
+      "code": "2303",
+      "name": "聯電",
+      "tier": "S",
+      "rr": 6.2,
+      "score": 61,
+      "tech_score": 24.0,
+      "stock_quality": 63.3,
+      "composite_score": 73.32,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】等待回踩",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261202_2303.html"
+    }
+  ]
 }
