@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-07",
+  "t_score": 1,
+  "items": [
+    {
+      "code": "1560",
+      "name": "中砂",
+      "tier": "A",
+      "rr": 3.5,
+      "score": 62,
+      "tech_score": 24.0,
+      "stock_quality": 67.8,
+      "composite_score": 73.9,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】回踩買盤確認",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261207_1560.html"
+    }
+  ]
+}

@@ -1,76 +1,20 @@
 {
-  "date": "2026-12-04",
-  "t_score": 5,
+  "date": "2026-12-07",
+  "t_score": 1,
   "items": [
     {
-      "code": "6526",
-      "name": "達發",
-      "tier": "S",
-      "rr": 5.8,
-      "score": 75,
-      "tech_score": 27.0,
-      "stock_quality": 77.8,
-      "composite_score": 85.12,
-      "missing_pts": 0,
-      "pattern_short": "【標準圖】等待回踩",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261204_6526.html"
-    },
-    {
-      "code": "8415",
-      "name": "大國鋼",
-      "tier": "S",
-      "rr": 4.3,
-      "score": 77,
-      "tech_score": 26.0,
-      "stock_quality": 80.0,
-      "composite_score": 84.0,
-      "missing_pts": 0,
-      "pattern_short": "【標準圖】等待回踩",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261204_8415.html"
-    },
-    {
-      "code": "2464",
-      "name": "盟立",
-      "tier": "S",
-      "rr": 9.7,
-      "score": 76,
+      "code": "1560",
+      "name": "中砂",
+      "tier": "A",
+      "rr": 3.5,
+      "score": 62,
       "tech_score": 24.0,
-      "stock_quality": 78.9,
-      "composite_score": 79.56,
+      "stock_quality": 67.8,
+      "composite_score": 73.9,
       "missing_pts": 0,
-      "pattern_short": "【標準圖】等待回踩",
+      "pattern_short": "【破底翻】回踩買盤確認",
       "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261204_2464.html"
-    },
-    {
-      "code": "7765",
-      "name": "中華資安",
-      "tier": "S",
-      "rr": 5.1,
-      "score": 70,
-      "tech_score": 25.0,
-      "stock_quality": 72.2,
-      "composite_score": 78.88,
-      "missing_pts": 0,
-      "pattern_short": "【標準圖】等待回踩",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261204_7765.html"
-    },
-    {
-      "code": "5536",
-      "name": "聖暉",
-      "tier": "S",
-      "rr": 11.2,
-      "score": 72,
-      "tech_score": 24.0,
-      "stock_quality": 74.4,
-      "composite_score": 77.76,
-      "missing_pts": 0,
-      "pattern_short": "【破底翻】等待回踩",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261204_5536.html"
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261207_1560.html"
     }
   ]
 }
