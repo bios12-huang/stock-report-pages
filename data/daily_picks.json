@@ -1,20 +1,76 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "t_score": 1,
   "items": [
     {
-      "code": "1560",
-      "name": "中砂",
-      "tier": "A",
-      "rr": 3.5,
-      "score": 62,
+      "code": "2360",
+      "name": "致茂",
+      "tier": "S",
+      "rr": 33.2,
+      "score": 64,
       "tech_score": 24.0,
-      "stock_quality": 67.8,
-      "composite_score": 73.9,
+      "stock_quality": 70.0,
+      "composite_score": 75.0,
       "missing_pts": 0,
       "pattern_short": "【破底翻】回踩買盤確認",
       "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261207_1560.html"
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261208_2360.html"
+    },
+    {
+      "code": "3665",
+      "name": "貿聯-KY",
+      "tier": "S",
+      "rr": 24.2,
+      "score": 61,
+      "tech_score": 24.0,
+      "stock_quality": 66.7,
+      "composite_score": 73.35,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】回踩買盤確認",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261208_3665.html"
+    },
+    {
+      "code": "2408",
+      "name": "南亞科",
+      "tier": "S",
+      "rr": 23.2,
+      "score": 60,
+      "tech_score": 24.0,
+      "stock_quality": 65.6,
+      "composite_score": 72.8,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】回踩買盤確認",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261208_2408.html"
+    },
+    {
+      "code": "3715",
+      "name": "定穎投控",
+      "tier": "A",
+      "rr": 8.2,
+      "score": 57,
+      "tech_score": 24.0,
+      "stock_quality": 62.2,
+      "composite_score": 71.1,
+      "missing_pts": 0,
+      "pattern_short": "【標準圖】回踩買盤確認",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261208_3715.html"
+    },
+    {
+      "code": "2308",
+      "name": "台達電",
+      "tier": "A",
+      "rr": 18.0,
+      "score": 54,
+      "tech_score": 23.0,
+      "stock_quality": 58.9,
+      "composite_score": 67.78,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】回踩買盤確認",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261208_2308.html"
     }
   ]
 }
