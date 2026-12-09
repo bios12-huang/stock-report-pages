@@ -1,0 +1,13 @@
+{
+  "repo": "stock-report-pages",
+  "guide": "docs/code_index_guide.md",
+  "code_globs": ["*.py", "**/*.py", "**/*.html", "*.html", "**/*.js"],
+  "data_dirs": ["reports", "training_feed", "data/picks", "data/picks_tracker/backtest", "data/picks_tracker/evidence", "data/picks_tracker/pending_live", "data/daily_picks.json", "data/picks_index.json", "data/query_history.csv"],
+  "exclude_globs": ["**/__pycache__/**", "**/*.pyc"],
+  "no_symbol_dirs": [],
+  "test_globs": ["tests/**/*.py", "test_*.py"],
+  "lock_manifests": [],
+  "base_branch": "main",
+  "branch_areas": [],
+  "include_private_symbols": false
+}
