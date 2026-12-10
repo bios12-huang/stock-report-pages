@@ -1,48 +1,5 @@
 {
-  "date": "2026-12-09",
-  "t_score": 1,
-  "items": [
-    {
-      "code": "3665",
-      "name": "貿聯-KY",
-      "tier": "S",
-      "rr": 19.2,
-      "score": 63,
-      "tech_score": 25.0,
-      "stock_quality": 68.9,
-      "composite_score": 76.12,
-      "missing_pts": 0,
-      "pattern_short": "【破底翻】回踩買盤確認",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261209_3665.html"
-    },
-    {
-      "code": "2327",
-      "name": "國巨",
-      "tier": "S",
-      "rr": 16.7,
-      "score": 61,
-      "tech_score": 25.0,
-      "stock_quality": 66.7,
-      "composite_score": 75.02,
-      "missing_pts": 0,
-      "pattern_short": "【破底翻】回踩初步止穩",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261209_2327.html"
-    },
-    {
-      "code": "2317",
-      "name": "鴻海",
-      "tier": "A",
-      "rr": 3.8,
-      "score": 56,
-      "tech_score": 22.0,
-      "stock_quality": 61.1,
-      "composite_score": 67.22,
-      "missing_pts": 0,
-      "pattern_short": "【破底翻】回踩買盤確認",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261209_2317.html"
-    }
-  ]
+  "date": "2026-12-10",
+  "t_score": 3,
+  "items": []
 }
