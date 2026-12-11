@@ -1,5 +1,20 @@
 {
-  "date": "2026-12-10",
-  "t_score": 3,
-  "items": []
+  "date": "2026-12-11",
+  "t_score": 1,
+  "items": [
+    {
+      "code": "6526",
+      "name": "達發",
+      "tier": "S",
+      "rr": 4.1,
+      "score": 68,
+      "tech_score": 22.0,
+      "stock_quality": 74.4,
+      "composite_score": 73.87,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】回踩買盤確認",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261211_6526.html"
+    }
+  ]
 }
