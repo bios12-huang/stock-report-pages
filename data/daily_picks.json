@@ -1,20 +1,20 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "t_score": 1,
   "items": [
     {
-      "code": "6526",
-      "name": "達發",
+      "code": "3044",
+      "name": "健鼎",
       "tier": "S",
-      "rr": 4.1,
-      "score": 68,
-      "tech_score": 22.0,
-      "stock_quality": 74.4,
-      "composite_score": 73.87,
+      "rr": 5.6,
+      "score": 70,
+      "tech_score": 24.0,
+      "stock_quality": 76.7,
+      "composite_score": 78.35,
       "missing_pts": 0,
       "pattern_short": "【破底翻】回踩買盤確認",
       "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261211_6526.html"
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261214_3044.html"
     }
   ]
 }
