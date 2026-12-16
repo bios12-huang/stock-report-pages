@@ -1,48 +1,20 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "t_score": 0,
   "items": [
     {
-      "code": "3044",
-      "name": "健鼎",
+      "code": "1815",
+      "name": "富喬",
       "tier": "S",
-      "rr": 6.0,
-      "score": 71,
+      "rr": 7.5,
+      "score": 57,
       "tech_score": 24.0,
-      "stock_quality": 78.9,
-      "composite_score": 79.45,
+      "stock_quality": 63.3,
+      "composite_score": 71.65,
       "missing_pts": 0,
       "pattern_short": "【破底翻】回踩買盤確認",
       "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261215_3044.html"
-    },
-    {
-      "code": "3081",
-      "name": "聯亞",
-      "tier": "S",
-      "rr": 63.8,
-      "score": 62,
-      "tech_score": 23.0,
-      "stock_quality": 68.9,
-      "composite_score": 72.78,
-      "missing_pts": 0,
-      "pattern_short": "【破底翻】回踩買盤確認",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261215_3081.html"
-    },
-    {
-      "code": "8299",
-      "name": "群聯",
-      "tier": "A",
-      "rr": 13.2,
-      "score": 53,
-      "tech_score": 24.0,
-      "stock_quality": 58.9,
-      "composite_score": 69.45,
-      "missing_pts": 0,
-      "pattern_short": "【破底翻】回踩買盤確認",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261215_8299.html"
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261216_1815.html"
     }
   ]
 }
