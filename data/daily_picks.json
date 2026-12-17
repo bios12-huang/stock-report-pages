@@ -1,20 +1,5 @@
 {
-  "date": "2026-12-16",
-  "t_score": 0,
-  "items": [
-    {
-      "code": "1815",
-      "name": "富喬",
-      "tier": "S",
-      "rr": 7.5,
-      "score": 57,
-      "tech_score": 24.0,
-      "stock_quality": 63.3,
-      "composite_score": 71.65,
-      "missing_pts": 0,
-      "pattern_short": "【破底翻】回踩買盤確認",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261216_1815.html"
-    }
-  ]
+  "date": "2026-12-17",
+  "t_score": 2,
+  "items": []
 }
