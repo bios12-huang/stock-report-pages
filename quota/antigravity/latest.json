@@ -1,1 +1,1 @@
-{"schema":"auto310.subscription-quota-latest/1","provider":"antigravity","windows":{"weekly":{"observed_at":"2026-12-24T07:33:49Z","used_pct":89.91,"reset_at":"2026-12-27T03:35:26Z"},"5h":{"observed_at":"2026-12-24T07:33:49Z","used_pct":8.79,"reset_at":"2026-12-24T10:09:34Z"}}}
+{"schema":"auto310.subscription-quota-latest/1","provider":"antigravity","windows":{"weekly":{"observed_at":"2026-12-24T08:26:38Z","used_pct":89.97,"reset_at":"2026-12-27T03:35:26Z"},"5h":{"observed_at":"2026-12-24T08:26:38Z","used_pct":8.99,"reset_at":"2026-12-24T10:09:34Z"}}}
