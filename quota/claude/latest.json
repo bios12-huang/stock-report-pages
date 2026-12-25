@@ -1,1 +1,1 @@
-{"schema":"auto310.subscription-quota-latest/1","provider":"claude","windows":{"5h":{"observed_at":"2026-12-25T03:47:36Z","used_pct":28,"reset_at":"2026-12-25T06:10:00Z"},"weekly":{"observed_at":"2026-12-25T03:47:36Z","used_pct":93,"reset_at":"2026-12-26T05:00:00Z"}}}
+{"schema":"auto310.subscription-quota-latest/1","provider":"claude","windows":{"5h":{"observed_at":"2026-12-25T04:13:26Z","used_pct":36,"reset_at":"2026-12-25T06:10:00Z"},"weekly":{"observed_at":"2026-12-25T04:13:26Z","used_pct":94,"reset_at":"2026-12-26T05:00:00Z"}}}
