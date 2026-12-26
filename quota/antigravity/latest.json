@@ -1,16 +1,1 @@
-{
-  "schema": "auto310.subscription-quota-latest/1",
-  "provider": "antigravity",
-  "windows": {
-    "weekly": {
-      "observed_at": "2026-12-26T03:58:58Z",
-      "used_pct": 41.54,
-      "reset_at": "2027-01-01T06:01:04Z"
-    },
-    "5h": {
-      "observed_at": "2026-12-26T03:58:58Z",
-      "used_pct": 14.4,
-      "reset_at": "2026-12-26T08:36:06Z"
-    }
-  }
-}
+{"schema":"auto310.subscription-quota-latest/1","provider":"antigravity","windows":{"weekly":{"observed_at":"2026-12-26T04:53:21Z","used_pct":43.34,"reset_at":"2027-01-01T06:01:04Z"},"5h":{"observed_at":"2026-12-26T04:53:21Z","used_pct":17.56,"reset_at":"2026-12-26T08:36:06Z"}}}
