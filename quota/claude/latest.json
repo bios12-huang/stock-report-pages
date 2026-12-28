@@ -3,13 +3,13 @@
   "provider": "claude",
   "windows": {
     "5h": {
-      "observed_at": "2026-12-28T14:53:50Z",
-      "used_pct": 4,
+      "observed_at": "2026-12-28T15:31:00Z",
+      "used_pct": 27,
       "reset_at": "2026-12-28T19:50:00Z"
     },
     "weekly": {
-      "observed_at": "2026-12-28T14:53:50Z",
-      "used_pct": 31,
+      "observed_at": "2026-12-28T15:31:00Z",
+      "used_pct": 34,
       "reset_at": "2027-01-02T05:00:00Z"
     }
   }
