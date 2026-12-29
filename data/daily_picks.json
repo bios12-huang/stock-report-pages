@@ -1,62 +1,20 @@
 {
-  "date": "2026-12-28",
-  "t_score": 1,
+  "date": "2026-12-29",
+  "t_score": 2,
   "items": [
     {
-      "code": "4979",
-      "name": "華星光",
+      "code": "2360",
+      "name": "致茂",
       "tier": "S",
-      "rr": 37.7,
-      "score": 67,
-      "tech_score": 23.0,
-      "stock_quality": 73.3,
-      "composite_score": 74.98,
-      "missing_pts": 0,
-      "pattern_short": "【破底翻】回踩買盤確認",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261228_4979.html"
-    },
-    {
-      "code": "3037",
-      "name": "欣興",
-      "tier": "S",
-      "rr": 20.3,
-      "score": 60,
-      "tech_score": 24.0,
-      "stock_quality": 65.6,
-      "composite_score": 72.8,
-      "missing_pts": 0,
-      "pattern_short": "【破底翻】回踩買盤確認",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261228_3037.html"
-    },
-    {
-      "code": "3167",
-      "name": "大量",
-      "tier": "S",
-      "rr": 63.0,
+      "rr": 62.6,
       "score": 62,
-      "tech_score": 23.0,
-      "stock_quality": 67.8,
-      "composite_score": 72.23,
+      "tech_score": 24.0,
+      "stock_quality": 66.7,
+      "composite_score": 73.35,
       "missing_pts": 0,
       "pattern_short": "【破底翻】回踩買盤確認",
       "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261228_3167.html"
-    },
-    {
-      "code": "3324",
-      "name": "雙鴻",
-      "tier": "A",
-      "rr": 27.1,
-      "score": 60,
-      "tech_score": 26.0,
-      "stock_quality": 65.6,
-      "composite_score": 76.13,
-      "missing_pts": 0,
-      "pattern_short": "【破底翻】回踩買盤確認",
-      "scan_gap_warning": "",
-      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261228_3324.html"
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261229_2360.html"
     }
   ]
 }
