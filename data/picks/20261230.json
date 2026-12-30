@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-30",
+  "t_score": 2,
+  "items": [
+    {
+      "code": "2360",
+      "name": "致茂",
+      "tier": "A",
+      "rr": 7.5,
+      "score": 56,
+      "tech_score": 25.0,
+      "stock_quality": 60.0,
+      "composite_score": 71.67,
+      "missing_pts": 0,
+      "pattern_short": "【破底翻】回踩初步止穩",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261230_2360.html"
+    }
+  ]
+}
