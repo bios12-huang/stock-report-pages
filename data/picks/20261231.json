@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-31",
+  "t_score": 4,
+  "items": [
+    {
+      "code": "5536",
+      "name": "聖暉",
+      "tier": "S",
+      "rr": 7.5,
+      "score": 76,
+      "tech_score": 28.0,
+      "stock_quality": 80.0,
+      "composite_score": 88.0,
+      "missing_pts": 0,
+      "pattern_short": "【標準圖】等待回踩",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261231_5536.html"
+    },
+    {
+      "code": "6416",
+      "name": "瑞祺電通",
+      "tier": "S",
+      "rr": 11.8,
+      "score": 75,
+      "tech_score": 28.0,
+      "stock_quality": 78.9,
+      "composite_score": 87.56,
+      "missing_pts": 0,
+      "pattern_short": "【標準圖】等待回踩",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261231_6416.html"
+    },
+    {
+      "code": "4541",
+      "name": "晟田",
+      "tier": "S",
+      "rr": 5.6,
+      "score": 74,
+      "tech_score": 28.0,
+      "stock_quality": 77.8,
+      "composite_score": 87.12,
+      "missing_pts": 0,
+      "pattern_short": "【標準圖】等待回踩",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261231_4541.html"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "tier": "S",
+      "rr": 8.7,
+      "score": 76,
+      "tech_score": 27.0,
+      "stock_quality": 80.0,
+      "composite_score": 86.0,
+      "missing_pts": 0,
+      "pattern_short": "【標準圖】等待回踩",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261231_2345.html"
+    },
+    {
+      "code": "7714",
+      "name": "創泓科技",
+      "tier": "S",
+      "rr": 6.4,
+      "score": 71,
+      "tech_score": 28.0,
+      "stock_quality": 74.4,
+      "composite_score": 85.76,
+      "missing_pts": 0,
+      "pattern_short": "【標準圖】等待回踩",
+      "scan_gap_warning": "",
+      "url": "https://bios12-huang.github.io/stock-report-pages/reports/20261231_7714.html"
+    }
+  ]
+}
